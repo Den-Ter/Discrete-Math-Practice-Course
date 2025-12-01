@@ -573,11 +573,36 @@ $overline(C) D, overline(B) C overline(D), A overline(B) D, A overline(B) C$
 
 *_1. Метод Петрика для нахождения минДНФ_*
 
-$overline(C) D or overline(B) C overline(D) or A overline(B) D$ или $overline(C) D or overline(B) C overline(D) or A overline(B) C$
+Составим таблицу с необходимыми для покрытия минтермов и полученных с помощью метода Квайна-МакКласки простых импликант.
+
+Мы уже знем, что у нас $overline(C) D, overline(B) C overline(D)$ - Ядерные импликанты (EPI)
+
+Тогда выделим их фиолетовым цветом, а зеленым все те минтермы, что они должны покрывать. Непокрытые минтермы выпишем в новую таблицу
+
+#align(center)[
+  #image("pictures/Table_Petrick.png", width: 30%)
+]
+
+Получим так, что обозначим импликанты по очереди ($f_1, f_2$)
+
+И с их помошью распишем уравнение Петрика для непокрытых минтермов.
+
+#align(center)[
+  #image("pictures/NewPetrick.png", width: 20%)
+]
+
+
+В итоге мы получим уравнение $f_1 + f_2 = 1$
+
+Из них можно одинаково выбрать минимальную ДНФ, так как длинна не отличается. Значит мы получим 2 варианта минДНФ:
+
+$overline(C) D or overline(B) C overline(D) or A overline(B) D$
+
+$overline(C) D or overline(B) C overline(D) or A overline(B) C$
 
 *_2. Алгебраический метод для нахождения минКНФ_*
 
-Инвертируем в k-Map
+Инвертируем в k-Map исходную функцию
 
 #table(
   columns: 5,
@@ -589,7 +614,11 @@ $overline(C) D or overline(B) C overline(D) or A overline(B) D$ или $overline
   [*10*], [1], [0], [0], [0],
 )
 
+С помошью k-Map получаем минДНФ
+
 *минДНФ* = $overline(C) thin overline(D) or B С or overline(A) C D$
+
+И инвертируем полученную минДНФ для нахождения минКНФ
 
 *минКНФ = $overline("минДНФ")$* = $(C or D) and (overline(B) or overline(C)) and (A or overline(C) or overline(D))$
 
